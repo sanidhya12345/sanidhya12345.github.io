@@ -1,0 +1,357 @@
+/* ==========================================================================
+   CYBER DEFENDER PORTFOLIO — DARK SOC THEME (Bootstrap 5 + Tailwind Hybrid)
+   ========================================================================== */
+
+:root {
+  --bg-deep: #060b14;
+  --bg-surface: rgba(13, 22, 38, 0.88);
+  --bg-panel: rgba(9, 16, 29, 0.92);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-cyan: rgba(0, 229, 255, 0.35);
+  --cyan: #00e5ff;
+  --green: #10b981;
+  --red: #f43f5e;
+  --amber: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.defender-body {
+  background-color: var(--bg-deep);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.07), transparent 34%);
+}
+
+/* Tactical cyber grid backdrop */
+.cyber-grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at 50% 25%, black 35%, transparent 90%);
+}
+
+/* Navbar */
+.defender-navbar {
+  background: rgba(6, 11, 20, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-shield {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(16, 185, 129, 0.2));
+  border: 1px solid var(--border-cyan);
+  color: var(--cyan);
+  font-size: 1.15rem;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.16);
+}
+
+.defender-nav-pills .nav-link {
+  color: #94a3b8;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.defender-nav-pills .nav-link:hover {
+  color: #ffffff;
+  background: rgba(148, 163, 184, 0.08);
+  border-color: var(--border-subtle);
+}
+
+.defender-nav-pills .nav-link.active {
+  color: #060b14;
+  background: linear-gradient(135deg, #00e5ff, #10b981);
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+}
+
+/* Live SOC status indicator */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--green);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Glass Defender Cards */
+.defender-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-card {
+  border-color: rgba(0, 229, 255, 0.24);
+  background: linear-gradient(145deg, rgba(13, 22, 38, 0.95), rgba(8, 15, 29, 0.92));
+}
+
+.cyber-tag {
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  color: #cbd5e1;
+}
+
+.dossier-panel,
+.inner-panel,
+.skill-group,
+.score-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.score-panel {
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: inset 0 0 24px rgba(16, 185, 129, 0.06);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Achievements & Skill Pills */
+.achievement-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.icon-chip {
+  font-size: 1.25rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.skill-pill {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 6px;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+/* Cyber Buttons */
+.btn-cyber-primary {
+  background: linear-gradient(135deg, #00e5ff, #0ea5e9);
+  color: #060b14;
+  border: none;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+}
+
+.btn-cyber-primary:hover {
+  background: linear-gradient(135deg, #38bdf8, #10b981);
+  color: #060b14;
+}
+
+.btn-cyber-outline {
+  color: var(--cyan);
+  border: 1px solid var(--border-cyan);
+  background: rgba(0, 229, 255, 0.05);
+}
+
+.btn-cyber-outline:hover {
+  background: rgba(0, 229, 255, 0.16);
+  color: #ffffff;
+  border-color: var(--cyan);
+}
+
+.btn-cyber-filter {
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-cyber-filter:hover {
+  color: #ffffff;
+  border-color: var(--border-cyan);
+}
+
+.btn-cyber-filter.active {
+  color: #060b14;
+  background: var(--cyan);
+  border-color: var(--cyan);
+  font-weight: 700;
+}
+
+/* Lab Screenshot Cards */
+.lab-shot-card {
+  cursor: pointer;
+}
+
+.lab-shot-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-cyan);
+  box-shadow: 0 16px 36px rgba(0, 229, 255, 0.12);
+}
+
+.lab-shot-card.card-selected {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.35), 0 16px 36px rgba(0, 229, 255, 0.18);
+}
+
+.shot-thumb-wrapper {
+  height: 195px;
+  overflow: hidden;
+  background: #080f1d;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.shot-thumb {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.lab-shot-card:hover .shot-thumb {
+  transform: scale(1.04);
+  filter: brightness(0.75);
+}
+
+.shot-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(6, 11, 20, 0.55);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.lab-shot-card:hover .shot-overlay {
+  opacity: 1;
+}
+
+/* Interactive Artifact Inspector Div */
+.inspector-drawer {
+  border: 1px solid var(--border-cyan);
+  background: linear-gradient(160deg, rgba(13, 24, 42, 0.98), rgba(7, 13, 24, 0.98));
+  box-shadow: 0 0 36px rgba(0, 229, 255, 0.14);
+}
+
+.inspector-pop {
+  animation: fadeSlideDown 0.28s ease-out;
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screenshot-stage {
+  border: 1px solid var(--border-subtle);
+  background: #050911;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.verdict-box-phish {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #fda4af;
+}
+
+.verdict-box-legit {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+/* Project Cards */
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-cyan);
+}
+
+.project-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border-subtle);
+}
+
+.completion-thumb {
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.defender-footer {
+  background: rgba(6, 11, 20, 0.85);
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
