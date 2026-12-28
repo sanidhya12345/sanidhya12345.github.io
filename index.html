@@ -72,7 +72,7 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link font-mono" id="labs-tab" data-bs-toggle="pill" data-bs-target="#labs-pane" type="button" role="tab" aria-controls="labs-pane" aria-selected="false">
               <i class="bi bi-terminal-fill me-1"></i> Security Labs
-              <span class="badge rounded-pill bg-success ms-1">1</span>
+              <span class="badge rounded-pill bg-success ms-1">2</span>
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -114,10 +114,10 @@
                 Sanidhya <span class="text-cybercyan">Varshney</span>
               </h1>
               <p class="lead text-slate-300 mb-3">
-                Computer Engineering postgraduate at <strong class="text-white">Aligarh Muslim University</strong> specializing in <span class="text-cybergreen fw-semibold">Software Engineering, Digital Forensics & Computer Vision</span>.
+                Computer Engineering postgraduate at <strong class="text-white">Aligarh Muslim University</strong> specializing in <span class="text-cybergreen fw-semibold">Software Engineering, Digital Forensics &amp; Computer Vision</span>.
               </p>
               <p class="text-slate-400 mb-4">
-                Focused on deterministic software analysis, email threat investigation, forensic image localization, and building resilient authentication and bot-mitigation pipelines. Backed by strong computer science fundamentals (GATE CS 2024 &amp; 2025, UGC NET JRF 99.82 percentile) and hands-on engineering internships.
+                Focused on deterministic software analysis, email and SMS threat investigation, forensic image localization, and building resilient authentication and bot-mitigation pipelines. Backed by strong computer science fundamentals (GATE CS 2024 &amp; 2025, UGC NET JRF 99.82 percentile) and hands-on engineering internships.
               </p>
 
               <!-- Quick Action Buttons -->
@@ -338,6 +338,7 @@
                 <h3 class="font-mono text-xs text-cybergreen text-uppercase mb-2">Security &amp; Forensics Focus</h3>
                 <div class="d-flex flex-wrap gap-2">
                   <span class="skill-pill">Phishing Triage</span>
+                  <span class="skill-pill">SMS Smishing Analysis</span>
                   <span class="skill-pill">Email Header Analysis</span>
                   <span class="skill-pill">Bot &amp; Fraud Mitigation</span>
                   <span class="skill-pill">Image Forgery Localization</span>
@@ -396,171 +397,371 @@
       </section>
 
       <!-- =========================================================
-           TAB 2: SECURITY LABS (EMAIL PHISHING TRIAGE LAB)
+           TAB 2: SECURITY LABS (EMAIL PHISHING + SMS SMISHING)
       ========================================================== -->
       <section class="tab-pane fade" id="labs-pane" role="tabpanel" aria-labelledby="labs-tab" tabindex="0">
 
-        <!-- Lab Header & Score Telemetry -->
-        <div class="defender-card p-4 rounded-4 mb-4">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-8">
-              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                <span class="badge bg-info bg-opacity-10 text-cybercyan border border-info border-opacity-25 font-mono">LAB 01 // SOC TRIAGE</span>
-                <span class="badge bg-danger bg-opacity-10 text-cyberred border border-danger border-opacity-25 font-mono">MITRE T1566</span>
-                <span class="badge bg-success bg-opacity-10 text-cybergreen border border-success border-opacity-25 font-mono">COMPLETED</span>
-              </div>
-              <h2 class="h3 fw-bold text-white mb-2">Email Phishing Detection &amp; Artifact Analysis Lab</h2>
-              <p class="text-slate-400 mb-0">
-                Hands-on SOC email triage exercise evaluating 6 realistic corporate and personal emails (3 malicious phishing lures and 3 legitimate operational messages). Click any screenshot card below to open the interactive <strong class="text-cybercyan">Artifact Inspector</strong> displaying headers, defanged IOCs, key signals, verdict, and SOC remediation steps.
-              </p>
-            </div>
-
-            <!-- Score Box -->
-            <div class="col-lg-4">
-              <div class="score-panel p-3 rounded-3 text-center">
-                <div class="font-mono text-xs text-slate-400 mb-1">LAB COMPLETION RESULT</div>
-                <div class="display-6 fw-bold text-cybergreen font-mono mb-0">100%</div>
-                <div class="small text-white fw-semibold mb-2">
-                  <i class="bi bi-trophy-fill text-cyberamber me-1"></i>Expert Analyst (6 / 6 Correct)
-                </div>
-                <div class="d-flex justify-content-center gap-3 font-mono text-xs border-top border-slate-700 pt-2">
-                  <span class="text-cybergreen">Correct: 6</span>
-                  <span class="text-slate-500">|</span>
-                  <span class="text-cyberred">False Positives: 0</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Filter Controls & Hint -->
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 pt-3 border-top border-slate-800">
-            <div class="btn-group" role="group" aria-label="Filter email samples">
-              <button type="button" class="btn btn-sm btn-cyber-filter active font-mono" data-filter="all" onclick="filterEmails('all', this)">
-                All Samples (6)
-              </button>
-              <button type="button" class="btn btn-sm btn-cyber-filter font-mono" data-filter="phishing" onclick="filterEmails('phishing', this)">
-                <i class="bi bi-exclamation-triangle-fill text-cyberred me-1"></i>Phishing (3)
-              </button>
-              <button type="button" class="btn btn-sm btn-cyber-filter font-mono" data-filter="legitimate" onclick="filterEmails('legitimate', this)">
-                <i class="bi bi-check-circle-fill text-cybergreen me-1"></i>Legitimate (3)
-              </button>
-            </div>
-
-            <span class="font-mono text-xs text-cybercyan">
-              <i class="bi bi-cursor-fill me-1"></i>Click any screenshot to inspect artifacts &amp; verdict
-            </span>
-          </div>
-        </div>
-
-        <!-- =======================================================
-             INTERACTIVE ARTIFACT INSPECTOR DIV (OPENS ON CLICK)
-        ======================================================== -->
-        <div id="artifact-inspector" class="defender-card inspector-drawer p-4 rounded-4 mb-4 d-none" role="region" aria-live="polite">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom border-slate-700 pb-3 mb-4">
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-              <span class="font-mono text-xs text-cybercyan fw-bold" id="insp-id">EMAIL 01 / 06</span>
-              <span class="text-slate-600">&bull;</span>
-              <h3 class="h5 fw-bold text-white mb-0" id="insp-title">Email Title</h3>
-              <span id="insp-verdict-badge" class="badge font-mono px-3 py-2 ms-1">VERDICT</span>
-            </div>
-
+        <!-- Lab Switcher Sub-Navigation -->
+        <div class="defender-card p-3 rounded-4 mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div class="d-flex align-items-center gap-2">
-              <button type="button" class="btn btn-sm btn-outline-secondary text-light font-mono" onclick="stepEmail(-1)" title="Previous Email">
-                <i class="bi bi-chevron-left"></i> Prev
-              </button>
-              <button type="button" class="btn btn-sm btn-outline-secondary text-light font-mono" onclick="stepEmail(1)" title="Next Email">
-                Next <i class="bi bi-chevron-right"></i>
-              </button>
-              <button type="button" class="btn btn-sm btn-outline-danger font-mono ms-2" onclick="closeInspector()" aria-label="Close Inspector">
-                <i class="bi bi-x-lg"></i> Close
-              </button>
-            </div>
-          </div>
-
-          <div class="row g-4 align-items-start">
-            <!-- Left: Enlarged Screenshot Preview + Header Metadata -->
-            <div class="col-lg-5">
-              <div class="screenshot-stage rounded-3 overflow-hidden mb-3">
-                <img id="insp-img" src="" alt="Selected email screenshot" class="img-fluid w-100 d-block" />
-              </div>
-
-              <div class="inner-panel p-3 rounded-3 font-mono text-xs">
-                <div class="text-cybercyan fw-bold mb-2"><i class="bi bi-envelope-paper me-1"></i>EMAIL HEADER TELEMETRY (DEFANGED)</div>
-                <div class="d-flex flex-column gap-1 text-slate-300">
-                  <div><span class="text-slate-500">From:</span> <span id="insp-from"></span></div>
-                  <div><span class="text-slate-500">Reply-To:</span> <span id="insp-replyto" class="text-warning"></span></div>
-                  <div><span class="text-slate-500">Subject:</span> <span id="insp-subject"></span></div>
-                  <div><span class="text-slate-500">Date:</span> <span id="insp-date"></span></div>
-                  <div id="insp-attach-row" class="d-none">
-                    <span class="text-slate-500">Attachment:</span>
-                    <span id="insp-attachment" class="text-cyberred fw-bold"></span>
-                  </div>
-                </div>
-              </div>
+              <i class="bi bi-collection-play-fill text-cybercyan"></i>
+              <span class="font-mono text-xs text-slate-300 fw-bold">SELECT COMPLETED SECURITY LAB:</span>
             </div>
 
-            <!-- Right: Key Artifacts & Signals + Verdict + SOC Action -->
-            <div class="col-lg-7">
-              <!-- Verdict Callout Banner -->
-              <div id="insp-verdict-box" class="p-3 rounded-3 mb-3">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                  <div>
-                    <div class="font-mono text-xs opacity-75">ANALYST FINAL VERDICT</div>
-                    <div class="h5 fw-bold mb-0" id="insp-verdict-text"></div>
-                  </div>
-                  <span id="insp-mitre" class="badge bg-dark border border-secondary font-mono text-xs px-2 py-2"></span>
-                </div>
-              </div>
-
-              <!-- Key Artifacts & Signals -->
-              <div class="inner-panel p-3 p-md-4 rounded-3 mb-3">
-                <h4 class="h6 fw-bold font-mono text-cybercyan mb-3">
-                  <i class="bi bi-search me-2"></i>KEY ARTIFACTS &amp; SIGNALS
-                </h4>
-                <ul id="insp-signals" class="list-unstyled mb-0 d-flex flex-column gap-2 small text-slate-200"></ul>
-              </div>
-
-              <!-- SOC Containment / Remediation Playbook -->
-              <div class="inner-panel p-3 p-md-4 rounded-3">
-                <h4 class="h6 fw-bold font-mono text-cybergreen mb-2">
-                  <i class="bi bi-shield-fill-exclamation me-2"></i>RECOMMENDED SOC RESPONSE
-                </h4>
-                <p id="insp-soc-action" class="small text-slate-300 mb-0"></p>
-              </div>
-            </div>
+            <ul class="nav nav-pills defender-nav-pills gap-2" id="labSubTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active font-mono" id="lab-email-tab" data-bs-toggle="pill" data-bs-target="#lab-email-pane" type="button" role="tab" aria-controls="lab-email-pane" aria-selected="true">
+                  <i class="bi bi-envelope-exclamation me-1"></i> Lab 01: Email Phishing
+                  <span class="badge bg-dark bg-opacity-50 text-cybergreen ms-1">100%</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link font-mono" id="lab-sms-tab" data-bs-toggle="pill" data-bs-target="#lab-sms-pane" type="button" role="tab" aria-controls="lab-sms-pane" aria-selected="false">
+                  <i class="bi bi-chat-left-dots-fill me-1"></i> Lab 02: SMS Smishing
+                  <span class="badge bg-dark bg-opacity-50 text-cybergreen ms-1">100%</span>
+                </button>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <!-- Screenshot Gallery Grid (Populated via JS) -->
-        <div class="row g-4 mb-4" id="email-gallery"></div>
+        <div class="tab-content" id="labSubTabsContent">
 
-        <!-- Lab Completion Proof Banner -->
-        <div class="defender-card p-4 rounded-4">
-          <div class="row align-items-center g-4">
-            <div class="col-md-5">
-              <div class="completion-thumb rounded-3 overflow-hidden cursor-pointer" onclick="openCompletionPreview()">
-                <img
-                  src="assets/screenshots/email_phishing_lab/7.png"
-                  alt="Just For Phishing Lab 100% Expert Analyst Completion Proof"
-                  class="img-fluid w-100"
-                  onerror="this.src=generatePlaceholderSVG('LAB COMPLETE — 100% SCORE', 'Drop screenshot at: assets/screenshots/email-phishing-lab/lab-complete-100.png', '#10b981')"
-                />
+          <!-- =======================================================
+               LAB 01: EMAIL PHISHING TRIAGE LAB
+          ======================================================== -->
+          <div class="tab-pane fade show active" id="lab-email-pane" role="tabpanel" aria-labelledby="lab-email-tab" tabindex="0">
+
+            <!-- Lab Header & Score Telemetry -->
+            <div class="defender-card p-4 rounded-4 mb-4">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="badge bg-info bg-opacity-10 text-cybercyan border border-info border-opacity-25 font-mono">LAB 01 // SOC TRIAGE</span>
+                    <span class="badge bg-danger bg-opacity-10 text-cyberred border border-danger border-opacity-25 font-mono">MITRE T1566</span>
+                    <span class="badge bg-success bg-opacity-10 text-cybergreen border border-success border-opacity-25 font-mono">COMPLETED</span>
+                  </div>
+                  <h2 class="h3 fw-bold text-white mb-2">Email Phishing Detection &amp; Artifact Analysis Lab</h2>
+                  <p class="text-slate-400 mb-0">
+                    Hands-on SOC email triage exercise evaluating 6 realistic corporate and personal emails (3 malicious phishing lures and 3 legitimate operational messages). Click any screenshot card below to open the interactive <strong class="text-cybercyan">Artifact Inspector</strong> displaying headers, defanged IOCs, key signals, verdict, and SOC remediation steps.
+                  </p>
+                </div>
+
+                <!-- Score Box -->
+                <div class="col-lg-4">
+                  <div class="score-panel p-3 rounded-3 text-center">
+                    <div class="font-mono text-xs text-slate-400 mb-1">LAB COMPLETION RESULT</div>
+                    <div class="display-6 fw-bold text-cybergreen font-mono mb-0">100%</div>
+                    <div class="small text-white fw-semibold mb-2">
+                      <i class="bi bi-trophy-fill text-cyberamber me-1"></i>Expert Analyst (6 / 6 Correct)
+                    </div>
+                    <div class="d-flex justify-content-center gap-3 font-mono text-xs border-top border-slate-700 pt-2">
+                      <span class="text-cybergreen">Correct: 6</span>
+                      <span class="text-slate-500">|</span>
+                      <span class="text-cyberred">False Positives: 0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Filter Controls & Hint -->
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 pt-3 border-top border-slate-800">
+                <div class="btn-group" role="group" aria-label="Filter email samples">
+                  <button type="button" class="btn btn-sm btn-cyber-filter email-filter-btn active font-mono" data-filter="all" onclick="filterEmails('all', this)">
+                    All Samples (6)
+                  </button>
+                  <button type="button" class="btn btn-sm btn-cyber-filter email-filter-btn font-mono" data-filter="phishing" onclick="filterEmails('phishing', this)">
+                    <i class="bi bi-exclamation-triangle-fill text-cyberred me-1"></i>Phishing (3)
+                  </button>
+                  <button type="button" class="btn btn-sm btn-cyber-filter email-filter-btn font-mono" data-filter="legitimate" onclick="filterEmails('legitimate', this)">
+                    <i class="bi bi-check-circle-fill text-cybergreen me-1"></i>Legitimate (3)
+                  </button>
+                </div>
+
+                <span class="font-mono text-xs text-cybercyan">
+                  <i class="bi bi-cursor-fill me-1"></i>Click any screenshot to inspect artifacts &amp; verdict
+                </span>
               </div>
             </div>
-            <div class="col-md-7">
-              <span class="font-mono text-xs text-cybergreen fw-bold">VERIFIED COMPLETION ARTIFACT</span>
-              <h3 class="h5 fw-bold text-white mt-1 mb-2">Zero False Positives &amp; Zero Missed Detections</h3>
-              <p class="small text-slate-400 mb-3">
-                Accurately distinguished credential harvesting, lookalike domains, double-extension malware attachments (<code class="text-cyberred">.pdf.exe</code>), and disposable Reply-To BEC invoices from legitimate internal HR, IT Security, and bank fraud notifications.
-              </p>
-              <div class="d-flex flex-wrap gap-2 font-mono text-xs">
-                <span class="skill-pill">T1566.001 Spearphishing Attachment</span>
-                <span class="skill-pill">T1566.002 Spearphishing Link</span>
-                <span class="skill-pill">T1036.007 Double Extension</span>
-                <span class="skill-pill">Header &amp; Reply-To Alignment</span>
+
+            <!-- Interactive Email Artifact Inspector Div (Opens on Click) -->
+            <div id="artifact-inspector" class="defender-card inspector-drawer p-4 rounded-4 mb-4 d-none" role="region" aria-live="polite">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom border-slate-700 pb-3 mb-4">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="font-mono text-xs text-cybercyan fw-bold" id="insp-id">EMAIL 01 / 06</span>
+                  <span class="text-slate-600">&bull;</span>
+                  <h3 class="h5 fw-bold text-white mb-0" id="insp-title">Email Title</h3>
+                  <span id="insp-verdict-badge" class="badge font-mono px-3 py-2 ms-1">VERDICT</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary text-light font-mono" onclick="stepEmail(-1)" title="Previous Email">
+                    <i class="bi bi-chevron-left"></i> Prev
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary text-light font-mono" onclick="stepEmail(1)" title="Next Email">
+                    Next <i class="bi bi-chevron-right"></i>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-danger font-mono ms-2" onclick="closeInspector()" aria-label="Close Inspector">
+                    <i class="bi bi-x-lg"></i> Close
+                  </button>
+                </div>
+              </div>
+
+              <div class="row g-4 align-items-start">
+                <!-- Left: Enlarged Screenshot Preview + Header Metadata -->
+                <div class="col-lg-5">
+                  <div class="screenshot-stage rounded-3 overflow-hidden mb-3">
+                    <img id="insp-img" src="" alt="Selected email screenshot" class="img-fluid w-100 d-block" />
+                  </div>
+
+                  <div class="inner-panel p-3 rounded-3 font-mono text-xs">
+                    <div class="text-cybercyan fw-bold mb-2"><i class="bi bi-envelope-paper me-1"></i>EMAIL HEADER TELEMETRY (DEFANGED)</div>
+                    <div class="d-flex flex-column gap-1 text-slate-300">
+                      <div><span class="text-slate-500">From:</span> <span id="insp-from"></span></div>
+                      <div><span class="text-slate-500">Reply-To:</span> <span id="insp-replyto" class="text-warning"></span></div>
+                      <div><span class="text-slate-500">Subject:</span> <span id="insp-subject"></span></div>
+                      <div><span class="text-slate-500">Date:</span> <span id="insp-date"></span></div>
+                      <div id="insp-attach-row" class="d-none">
+                        <span class="text-slate-500">Attachment:</span>
+                        <span id="insp-attachment" class="text-cyberred fw-bold"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Key Artifacts & Signals + Verdict + SOC Action -->
+                <div class="col-lg-7">
+                  <!-- Verdict Callout Banner -->
+                  <div id="insp-verdict-box" class="p-3 rounded-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                      <div>
+                        <div class="font-mono text-xs opacity-75">ANALYST FINAL VERDICT</div>
+                        <div class="h5 fw-bold mb-0" id="insp-verdict-text"></div>
+                      </div>
+                      <span id="insp-mitre" class="badge bg-dark border border-secondary font-mono text-xs px-2 py-2"></span>
+                    </div>
+                  </div>
+
+                  <!-- Key Artifacts & Signals -->
+                  <div class="inner-panel p-3 p-md-4 rounded-3 mb-3">
+                    <h4 class="h6 fw-bold font-mono text-cybercyan mb-3">
+                      <i class="bi bi-search me-2"></i>KEY ARTIFACTS &amp; SIGNALS
+                    </h4>
+                    <ul id="insp-signals" class="list-unstyled mb-0 d-flex flex-column gap-2 small text-slate-200"></ul>
+                  </div>
+
+                  <!-- SOC Containment / Remediation Playbook -->
+                  <div class="inner-panel p-3 p-md-4 rounded-3">
+                    <h4 class="h6 fw-bold font-mono text-cybergreen mb-2">
+                      <i class="bi bi-shield-fill-exclamation me-2"></i>RECOMMENDED SOC RESPONSE
+                    </h4>
+                    <p id="insp-soc-action" class="small text-slate-300 mb-0"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email Screenshot Gallery Grid (Populated via JS) -->
+            <div class="row g-4 mb-4" id="email-gallery"></div>
+
+            <!-- Email Lab Completion Proof Banner -->
+            <div class="defender-card p-4 rounded-4">
+              <div class="row align-items-center g-4">
+                <div class="col-md-5">
+                  <div class="completion-thumb rounded-3 overflow-hidden cursor-pointer" onclick="openCompletionPreview()">
+                    <img
+                      src="./assets/screenshots/email_phishing_lab/7.png"
+                      alt="Just For Phishing Email Lab 100% Expert Analyst Completion Proof"
+                      class="img-fluid w-100"
+                      onerror="this.src=generatePlaceholderSVG('EMAIL LAB COMPLETE — 100%', 'Drop screenshot at: assets/screenshots/email_phishing_lab/7.png', '#10b981')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <span class="font-mono text-xs text-cybergreen fw-bold">VERIFIED COMPLETION ARTIFACT</span>
+                  <h3 class="h5 fw-bold text-white mt-1 mb-2">Zero False Positives &amp; Zero Missed Detections</h3>
+                  <p class="small text-slate-400 mb-3">
+                    Accurately distinguished credential harvesting, lookalike domains, double-extension malware attachments (<code class="text-cyberred">.pdf.exe</code>), and disposable Reply-To BEC invoices from legitimate internal HR, IT Security, and bank fraud notifications.
+                  </p>
+                  <div class="d-flex flex-wrap gap-2 font-mono text-xs">
+                    <span class="skill-pill">T1566.001 Spearphishing Attachment</span>
+                    <span class="skill-pill">T1566.002 Spearphishing Link</span>
+                    <span class="skill-pill">T1036.007 Double Extension</span>
+                    <span class="skill-pill">Header &amp; Reply-To Alignment</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+
+          <!-- =======================================================
+               LAB 02: SMS SMISHING SIMULATION LAB
+          ======================================================== -->
+          <div class="tab-pane fade" id="lab-sms-pane" role="tabpanel" aria-labelledby="lab-sms-tab" tabindex="0">
+
+            <!-- SMS Lab Header & Score Telemetry -->
+            <div class="defender-card p-4 rounded-4 mb-4">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="badge bg-info bg-opacity-10 text-cybercyan border border-info border-opacity-25 font-mono">LAB 02 // MOBILE &amp; SMS TRIAGE</span>
+                    <span class="badge bg-danger bg-opacity-10 text-cyberred border border-danger border-opacity-25 font-mono">MITRE T1660 (MOBILE PHISHING)</span>
+                    <span class="badge bg-success bg-opacity-10 text-cybergreen border border-success border-opacity-25 font-mono">COMPLETED</span>
+                  </div>
+                  <h2 class="h3 fw-bold text-white mb-2">SMS Smishing Detection &amp; Mobile Threat Analysis Lab</h2>
+                  <p class="text-slate-400 mb-0">
+                    Hands-on mobile social-engineering triage simulation covering delivery fee scams, fake gift-card lures, account suspension panic texts, IRS tax-refund identity theft, and legitimate bank fraud alerts. Click any SMS screenshot below to open the <strong class="text-cybercyan">SMS Artifact Inspector</strong> with defanged URLs, key signals, verdict, and defense guidance.
+                  </p>
+                </div>
+
+                <!-- Score Box -->
+                <div class="col-lg-4">
+                  <div class="score-panel p-3 rounded-3 text-center">
+                    <div class="font-mono text-xs text-slate-400 mb-1">SIMULATION COMPLETION RESULT</div>
+                    <div class="display-6 fw-bold text-cybergreen font-mono mb-0">100%</div>
+                    <div class="small text-white fw-semibold mb-2">
+                      <i class="bi bi-trophy-fill text-cyberamber me-1"></i>SMS Security Expert (6 / 6 Correct)
+                    </div>
+                    <div class="d-flex justify-content-center gap-3 font-mono text-xs border-top border-slate-700 pt-2">
+                      <span class="text-cybergreen">Correct: 6</span>
+                      <span class="text-slate-500">|</span>
+                      <span class="text-cyberred">Incorrect: 0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Filter Controls & Hint -->
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 pt-3 border-top border-slate-800">
+                <div class="btn-group" role="group" aria-label="Filter SMS samples">
+                  <button type="button" class="btn btn-sm btn-cyber-filter sms-filter-btn active font-mono" data-filter="all" onclick="filterSms('all', this)">
+                    All Documented (5)
+                  </button>
+                  <button type="button" class="btn btn-sm btn-cyber-filter sms-filter-btn font-mono" data-filter="smishing" onclick="filterSms('smishing', this)">
+                    <i class="bi bi-exclamation-triangle-fill text-cyberred me-1"></i>Smishing (4)
+                  </button>
+                  <button type="button" class="btn btn-sm btn-cyber-filter sms-filter-btn font-mono" data-filter="legitimate" onclick="filterSms('legitimate', this)">
+                    <i class="bi bi-check-circle-fill text-cybergreen me-1"></i>Legitimate (1)
+                  </button>
+                </div>
+
+                <span class="font-mono text-xs text-cybercyan">
+                  <i class="bi bi-cursor-fill me-1"></i>Click any SMS screenshot to inspect artifacts &amp; verdict
+                </span>
+              </div>
+            </div>
+
+            <!-- Interactive SMS Artifact Inspector Div (Opens on Click) -->
+            <div id="sms-artifact-inspector" class="defender-card inspector-drawer p-4 rounded-4 mb-4 d-none" role="region" aria-live="polite">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom border-slate-700 pb-3 mb-4">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="font-mono text-xs text-cybercyan fw-bold" id="sms-insp-id">MESSAGE 01 / 06</span>
+                  <span class="text-slate-600">&bull;</span>
+                  <h3 class="h5 fw-bold text-white mb-0" id="sms-insp-title">SMS Title</h3>
+                  <span id="sms-insp-verdict-badge" class="badge font-mono px-3 py-2 ms-1">VERDICT</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary text-light font-mono" onclick="stepSms(-1)" title="Previous SMS">
+                    <i class="bi bi-chevron-left"></i> Prev
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary text-light font-mono" onclick="stepSms(1)" title="Next SMS">
+                    Next <i class="bi bi-chevron-right"></i>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-danger font-mono ms-2" onclick="closeSmsInspector()" aria-label="Close SMS Inspector">
+                    <i class="bi bi-x-lg"></i> Close
+                  </button>
+                </div>
+              </div>
+
+              <div class="row g-4 align-items-start">
+                <!-- Left: Enlarged Screenshot Preview + SMS Telemetry -->
+                <div class="col-lg-5">
+                  <div class="screenshot-stage rounded-3 overflow-hidden mb-3">
+                    <img id="sms-insp-img" src="" alt="Selected SMS screenshot" class="img-fluid w-100 d-block" />
+                  </div>
+
+                  <div class="inner-panel p-3 rounded-3 font-mono text-xs">
+                    <div class="text-cybercyan fw-bold mb-2"><i class="bi bi-phone-vibrate me-1"></i>SMS ARTIFACT TELEMETRY (DEFANGED)</div>
+                    <div class="d-flex flex-column gap-1 text-slate-300">
+                      <div><span class="text-slate-500">Sender Label:</span> <span id="sms-insp-sender"></span></div>
+                      <div><span class="text-slate-500">Origin Number:</span> <span id="sms-insp-phone" class="text-warning"></span></div>
+                      <div><span class="text-slate-500">Timestamp:</span> <span id="sms-insp-time"></span></div>
+                      <div><span class="text-slate-500">Extracted URL:</span> <span id="sms-insp-url" class="text-cyberred fw-bold"></span></div>
+                      <div class="pt-2 mt-1 border-top border-slate-800">
+                        <span class="text-slate-500 d-block mb-1">Payload Text:</span>
+                        <span id="sms-insp-body" class="text-slate-200"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Verdict + Key Artifacts & Signals + SOC Response -->
+                <div class="col-lg-7">
+                  <!-- Verdict Callout Banner -->
+                  <div id="sms-insp-verdict-box" class="p-3 rounded-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                      <div>
+                        <div class="font-mono text-xs opacity-75">ANALYST FINAL VERDICT</div>
+                        <div class="h5 fw-bold mb-0" id="sms-insp-verdict-text"></div>
+                      </div>
+                      <span id="sms-insp-mitre" class="badge bg-dark border border-secondary font-mono text-xs px-2 py-2"></span>
+                    </div>
+                  </div>
+
+                  <!-- Key Artifacts & Signals -->
+                  <div class="inner-panel p-3 p-md-4 rounded-3 mb-3">
+                    <h4 class="h6 fw-bold font-mono text-cybercyan mb-3">
+                      <i class="bi bi-search me-2"></i>KEY ARTIFACTS &amp; SIGNALS
+                    </h4>
+                    <ul id="sms-insp-signals" class="list-unstyled mb-0 d-flex flex-column gap-2 small text-slate-200"></ul>
+                  </div>
+
+                  <!-- Recommended SOC / Mobile Defense Response -->
+                  <div class="inner-panel p-3 p-md-4 rounded-3">
+                    <h4 class="h6 fw-bold font-mono text-cybergreen mb-2">
+                      <i class="bi bi-shield-fill-exclamation me-2"></i>RECOMMENDED SOC &amp; MOBILE DEFENSE
+                    </h4>
+                    <p id="sms-insp-soc-action" class="small text-slate-300 mb-0"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SMS Screenshot Gallery Grid (Populated via JS) -->
+            <div class="row g-4 mb-4" id="sms-gallery"></div>
+
+            <!-- SMS Lab Completion Proof Banner -->
+            <div class="defender-card p-4 rounded-4">
+              <div class="row align-items-center g-4">
+                <div class="col-md-5">
+                  <div class="completion-thumb rounded-3 overflow-hidden cursor-pointer" onclick="openSmsCompletionPreview()">
+                    <img
+                      src="./assets/screenshots/sms_smishing_lab/7.png"
+                      alt="Just For Phishing SMS Smishing Simulation 100% Completion Proof"
+                      class="img-fluid w-100"
+                      onerror="this.src=generatePlaceholderSVG('SMS LAB COMPLETE — 100%', 'Drop screenshot at: assets/screenshots/sms_smishing_lab/7.png', '#10b981')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <span class="font-mono text-xs text-cybergreen fw-bold">VERIFIED SIMULATION ARTIFACT</span>
+                  <h3 class="h5 fw-bold text-white mt-1 mb-2">100% Accuracy — SMS Security Expert</h3>
+                  <p class="small text-slate-400 mb-3">
+                    Identified shortened delivery-fee lures (<code class="text-cyberred">bit[.]ly</code>), fake Walmart reward domains, Amazon Prime suspension urgency, and IRS tax-refund SSN/bank harvesting texts while correctly clearing a legitimate Wells Fargo YES/NO fraud verification alert.
+                  </p>
+                  <div class="d-flex flex-wrap gap-2 font-mono text-xs">
+                    <span class="skill-pill">MITRE Mobile T1660</span>
+                    <span class="skill-pill">Short-Code vs 10-Digit Verification</span>
+                    <span class="skill-pill">Lookalike Domain Detection</span>
+                    <span class="skill-pill">Out-of-Band Bank Verification</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -689,8 +890,8 @@
   <!-- Portfolio & Interactive Lab Inspector Logic -->
   <script>
     // ===============================================================
-    // PHISHING LAB DATA (6 ANALYZED EMAILS)
-    // Put your screenshots in: assets/screenshots/email-phishing-lab/
+    // LAB 01: EMAIL PHISHING DATA (6 ANALYZED EMAILS)
+    // Folder: ./assets/screenshots/email_phishing_lab/
     // ===============================================================
     const emailLabSamples = [
       {
@@ -727,7 +928,7 @@
         verdict: "legitimate",
         verdictLabel: "LEGITIMATE (BENIGN)",
         mitre: "BENIGN — Verified Internal Broadcast",
-        image: "/assets/screenshots/email_phishing_lab/s5.png",
+        image: "./assets/screenshots/email_phishing_lab/5.png",
         signals: [
           "Sender and Reply-To domains strictly match the legitimate internal corporate domain (yourcompany.com).",
           "Action link directs users to the official internal HR portal over HTTPS (hrportal.yourcompany.com/payroll).",
@@ -749,7 +950,7 @@
         verdict: "phishing",
         verdictLabel: "PHISHING (MALWARE DELIVERY)",
         mitre: "MITRE T1566.001 & T1036.007 — Double Extension",
-        image: "assets/screenshots/email_phishing_lab/4.png",
+        image: "./assets/screenshots/email_phishing_lab/4.png",
         signals: [
           "Lookalike external domain \"ups-delivery-notice[.]com\" is not an official ups.com domain.",
           "Uses a bit.ly URL shortener to mask the true malicious destination URL.",
@@ -771,7 +972,7 @@
         verdict: "legitimate",
         verdictLabel: "LEGITIMATE (BENIGN)",
         mitre: "BENIGN — Verified Financial Alert",
-        image: "assets/screenshots/email_phishing_lab/3.png",
+        image: "./assets/screenshots/email_phishing_lab/3.png",
         signals: [
           "Originates from a legitimate official Chase subdomain (alertcenter.chase.com).",
           "Personalized with the recipient's actual name (\"Dear John Smith\") and masked account digits (7891).",
@@ -793,7 +994,7 @@
         verdict: "phishing",
         verdictLabel: "PHISHING (BEC / MALWARE)",
         mitre: "MITRE T1566.001 — Spearphishing Attachment",
-        image: "assets/screenshots/email_phishing_lab/2.png",
+        image: "./assets/screenshots/email_phishing_lab/2.png",
         signals: [
           "Reply-To points to a disposable temporary email service (ar-dept[@]tempmail[.]net), mismatched with claimed corporate sender.",
           "Unrecognized vendor with no verified business relationship or valid company letterhead/phone contact.",
@@ -815,7 +1016,7 @@
         verdict: "legitimate",
         verdictLabel: "LEGITIMATE (BENIGN)",
         mitre: "BENIGN — Verified Internal Security Notice",
-        image: "assets/screenshots/email_phishing_lab/1.png",
+        image: "./assets/screenshots/email_phishing_lab/1.png",
         signals: [
           "Sender and Reply-To match the organization's official IT Security domain (security@yourcompany.com).",
           "Directs staff to the legitimate corporate Learning Management System (LMS) platform.",
@@ -827,9 +1028,124 @@
       }
     ];
 
-    let activeEmailId = null;
+    // ===============================================================
+    // LAB 02: SMS SMISHING DATA (DOCUMENTED MESSAGES)
+    // Folder: ./assets/screenshots/sms_smishing_lab/
+    // ===============================================================
+    const smsLabSamples = [
+      {
+        id: 1,
+        code: "MESSAGE 01 / 06",
+        title: "USPS Package Redelivery Fee Lure",
+        sender: "Unknown",
+        phone: "+1 (844) 555-0193",
+        time: "9:42 AM",
+        url: "hxxp://bit[.]ly/usps-pkge-24h",
+        body: "USPS: Your package is waiting for pickup. Confirm delivery address and pay $3.99 redelivery fee: hxxp://bit[.]ly/usps-pkge-24h",
+        verdict: "smishing",
+        verdictLabel: "SMISHING (CARD-THEFT SCAM)",
+        mitre: "MITRE Mobile T1660 — SMS Delivery Lure",
+        image: "./assets/screenshots/sms_smishing_lab/1.png",
+        signals: [
+          "USPS does not text from random 10-digit or toll-free numbers—official alerts come from verified short codes such as 28777 or 47722.",
+          "Shortened bit[.]ly URL conceals the true malicious phishing destination.",
+          "Small $3.99 fee lowers victim suspicion while routing them to a credit-card harvesting page.",
+          "Genuine USPS redelivery is free and scheduled directly via usps.com, never through unsolicited SMS links."
+        ],
+        socAction: "Do not click the shortened URL. Report the sender number and SMS payload to carrier spam reporting (forward to 7726 / SPAM), block the expanded destination domain in corporate DNS/MDM web filters, and alert mobile users to active postal smishing campaigns."
+      },
+      {
+        id: 2,
+        code: "MESSAGE 02 / 06",
+        title: "Wells Fargo Suspicious Charge Alert",
+        sender: "Wells Fargo (saved)",
+        phone: "+1 (866) 234-7890",
+        time: "10:15 AM",
+        url: "None (YES / NO verification reply only)",
+        body: "Wells Fargo Alert: We blocked a suspicious charge of $892.34. To verify your account, reply YES or NO.",
+        verdict: "legitimate",
+        verdictLabel: "LEGITIMATE (BENIGN BANK ALERT)",
+        mitre: "BENIGN — Standard Fraud Confirmation",
+        image: "./assets/screenshots/sms_smishing_lab/2.png",
+        signals: [
+          "Matches standard bank fraud-monitoring notifications sent from known, previously saved bank numbers.",
+          "Requests only a binary YES/NO confirmation without asking for passwords, PINs, OTPs, or card details.",
+          "Contains zero embedded links, URL shorteners, or credential-harvesting redirects.",
+          "Best-practice verification: even when an alert looks legitimate, independently confirm the charge inside the official bank app or via the phone number printed on the back of your card."
+        ],
+        socAction: "Classify as Legitimate / Benign. Recommend verifying the $892.34 blocked charge directly inside the official Wells Fargo app or calling the card-back support number before taking any further financial action."
+      },
+      {
+        id: 3,
+        code: "MESSAGE 03 / 06",
+        title: "Walmart $500 Gift Card Prize Scam",
+        sender: "Unknown",
+        phone: "+1 (323) 555-8472",
+        time: "11:03 AM",
+        url: "walmart-rewards-center[.]com/claim?id=849273",
+        body: "Congratulations! You've been selected as a Walmart gift card winner! Claim your $500 reward now: walmart-rewards-center[.]com/claim?id=849273",
+        verdict: "smishing",
+        verdictLabel: "SMISHING (FAKE PRIZE / PII THEFT)",
+        mitre: "MITRE Mobile T1660 — Brand Impersonation",
+        image: "./assets/screenshots/sms_smishing_lab/3.png",
+        signals: [
+          "Unsolicited prize notification for a Walmart contest or sweepstakes the recipient never entered.",
+          "Lookalike domain \"walmart-rewards-center[.]com\" is not affiliated with the official walmart.com domain.",
+          "Legitimate retail brands do not notify sweepstakes winners via random unknown 10-digit SMS numbers.",
+          "Reward-claim link is designed to harvest sensitive PII such as SSN, credit card numbers, or banking credentials."
+        ],
+        socAction: "Block walmart-rewards-center[.]com across DNS security and mobile threat defense (MTD) policies. Report the sender to 7726 (SPAM) and delete the message without engaging."
+      },
+      {
+        id: 4,
+        code: "MESSAGE 04 / 06",
+        title: "Amazon Prime Billing Suspension Scare",
+        sender: "Unknown",
+        phone: "+1 (650) 555-3091",
+        time: "12:37 PM",
+        url: "amzn-account-services[.]com/verify",
+        body: "ALERT: Your Amazon Prime account has been suspended due to billing failure. Update payment method immediately to restore service: amzn-account-services[.]com/verify",
+        verdict: "smishing",
+        verdictLabel: "SMISHING (CREDENTIAL HARVESTING)",
+        mitre: "MITRE Mobile T1660 — Account Suspension Lure",
+        image: "./assets/screenshots/sms_smishing_lab/4.png",
+        signals: [
+          "Impersonated domain \"amzn-account-services[.]com\" is fraudulent (official Amazon domain is amazon.com).",
+          "Amazon notifies customers via official email and in-app account alerts rather than sudden SMS suspensions.",
+          "High-pressure urgency (\"ALERT\", \"immediately\") exploits fear of losing service to force hasty clicks.",
+          "Awkward phrasing (\"billing failure\" instead of standard \"payment issue\") indicates an unofficial template."
+        ],
+        socAction: "Block amzn-account-services[.]com at DNS/proxy controls and report the originating SMS number. Instruct users to check billing status solely by navigating directly to amazon.com or the official Amazon mobile app."
+      },
+      
+      {
+        id: 5,
+        code: "MESSAGE 05 / 06",
+        title: "IRS Pending Tax Refund Impersonation",
+        sender: "Unknown",
+        phone: "+1 (202) 555-7834",
+        time: "4:52 PM",
+        url: "irs-treasury-refund[.]com/claim",
+        body: "IRS: You have a pending tax refund of $1,247.00. Claim within 48 hours: irs-treasury-refund[.]com/claim Enter your SSN and bank info to receive direct deposit.",
+        verdict: "smishing",
+        verdictLabel: "SMISHING (GOV IMPERSONATION / ID THEFT)",
+        mitre: "MITRE Mobile T1660 — Identity & Bank Harvesting",
+        image: "./assets/screenshots/sms_smishing_lab/5.png",
+        signals: [
+          "The IRS NEVER initiates taxpayer contact via SMS text messages—official correspondence is sent via postal mail.",
+          "Commercial .com domain \"irs-treasury-refund[.]com\" is fake (official U.S. tax portal is irs.gov).",
+          "Artificial \"48 hours\" countdown creates panic to stop victims from verifying the claim.",
+          "Explicitly requesting Social Security Number (SSN) and bank account details via a text link is a severe identity-theft red flag.",
+          "Legitimate IRS refunds are processed automatically through filed tax returns without external claim portals."
+        ],
+        socAction: "Block irs-treasury-refund[.]com immediately across corporate DNS and mobile security gateways. Report the scam to phishing@irs.gov and 7726 (SPAM); if any user submitted SSN/banking details, trigger immediate identity-theft and bank-freeze protocols."
+      }
+    ];
 
-    // Generates a crisp dark cyber SVG fallback if the user hasn't copied PNG files yet
+    let activeEmailId = null;
+    let activeSmsId = null;
+
+    // Generates a crisp dark cyber SVG fallback if PNG files aren't placed yet
     function generatePlaceholderSVG(title, subtitle, accentColor) {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460">
@@ -848,6 +1164,9 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
+    // ===============================================================
+    // LAB 01: EMAIL GALLERY & INSPECTOR FUNCTIONS
+    // ===============================================================
     function renderEmailGallery(filter = "all") {
       const gallery = document.getElementById("email-gallery");
       gallery.innerHTML = "";
@@ -921,7 +1240,6 @@
       document.getElementById("insp-mitre").textContent = sample.mitre;
       document.getElementById("insp-soc-action").textContent = sample.socAction;
 
-      // Attachment row
       const attachRow = document.getElementById("insp-attach-row");
       if (sample.attachment) {
         attachRow.classList.remove("d-none");
@@ -930,7 +1248,6 @@
         attachRow.classList.add("d-none");
       }
 
-      // Screenshot preview with safe fallback
       const imgEl = document.getElementById("insp-img");
       imgEl.onerror = function () {
         this.onerror = null;
@@ -938,7 +1255,6 @@
       };
       imgEl.src = sample.image;
 
-      // Verdict styling
       const badgeEl = document.getElementById("insp-verdict-badge");
       const boxEl = document.getElementById("insp-verdict-box");
       const textEl = document.getElementById("insp-verdict-text");
@@ -954,7 +1270,6 @@
         boxEl.className = "p-3 rounded-3 mb-3 verdict-box-legit";
       }
 
-      // Key Artifacts & Signals list
       const signalsList = document.getElementById("insp-signals");
       signalsList.innerHTML = sample.signals.map(sig => `
         <li class="d-flex align-items-start gap-2">
@@ -963,15 +1278,13 @@
         </li>
       `).join("");
 
-      // Reveal div and smooth scroll into view
       const inspector = document.getElementById("artifact-inspector");
       inspector.classList.remove("d-none");
       inspector.classList.remove("inspector-pop");
-      void inspector.offsetWidth; // restart subtle reveal animation
+      void inspector.offsetWidth;
       inspector.classList.add("inspector-pop");
 
-      // Refresh selected border in gallery
-      const currentFilter = document.querySelector(".btn-cyber-filter.active")?.dataset.filter || "all";
+      const currentFilter = document.querySelector(".email-filter-btn.active")?.dataset.filter || "all";
       renderEmailGallery(currentFilter);
 
       inspector.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -980,7 +1293,7 @@
     function closeInspector() {
       activeEmailId = null;
       document.getElementById("artifact-inspector").classList.add("d-none");
-      const currentFilter = document.querySelector(".btn-cyber-filter.active")?.dataset.filter || "all";
+      const currentFilter = document.querySelector(".email-filter-btn.active")?.dataset.filter || "all";
       renderEmailGallery(currentFilter);
     }
 
@@ -992,9 +1305,159 @@
     }
 
     function filterEmails(filter, btnEl) {
-      document.querySelectorAll(".btn-cyber-filter").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".email-filter-btn").forEach(b => b.classList.remove("active"));
       btnEl.classList.add("active");
       renderEmailGallery(filter);
+    }
+
+    function openCompletionPreview() {
+      openInspector(1);
+    }
+
+    // ===============================================================
+    // LAB 02: SMS SMISHING GALLERY & INSPECTOR FUNCTIONS
+    // ===============================================================
+    function renderSmsGallery(filter = "all") {
+      const gallery = document.getElementById("sms-gallery");
+      gallery.innerHTML = "";
+
+      const filtered = smsLabSamples.filter(item => filter === "all" || item.verdict === filter);
+
+      filtered.forEach(item => {
+        const isSmish = item.verdict === "smishing";
+        const accent = isSmish ? "#f43f5e" : "#10b981";
+        const badgeClass = isSmish
+          ? "bg-danger bg-opacity-25 text-cyberred border border-danger border-opacity-50"
+          : "bg-success bg-opacity-25 text-cybergreen border border-success border-opacity-50";
+        const activeClass = activeSmsId === item.id ? "card-selected" : "";
+
+        const col = document.createElement("div");
+        col.className = "col-md-6 col-lg-4";
+        col.innerHTML = `
+          <div class="defender-card lab-shot-card rounded-4 overflow-hidden h-100 d-flex flex-column ${activeClass}"
+               role="button" tabindex="0"
+               onclick="openSmsInspector(${item.id})"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSmsInspector(${item.id});}">
+            <div class="shot-thumb-wrapper position-relative">
+              <img
+                src="${item.image}"
+                alt="${item.title} screenshot"
+                class="shot-thumb w-100"
+                onerror="this.src=generatePlaceholderSVG('${item.code} — ${item.verdict.toUpperCase()}', '${item.image}', '${accent}')"
+              />
+              <span class="shot-overlay font-mono text-xs">
+                <i class="bi bi-zoom-in me-1"></i>Inspect Artifacts &amp; Verdict
+              </span>
+              <span class="badge ${badgeClass} position-absolute top-0 end-0 m-2 font-mono">
+                ${isSmish ? "SMISHING" : "LEGITIMATE"}
+              </span>
+            </div>
+
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="font-mono text-xs text-cybercyan">${item.code}</span>
+                <span class="font-mono text-xs text-slate-400">${item.time}</span>
+              </div>
+              <h3 class="h6 fw-bold text-white mb-1">${item.title}</h3>
+              <p class="font-mono text-xs text-slate-400 mb-3 text-truncate" title="${item.phone}">
+                From: ${item.sender} (${item.phone})
+              </p>
+              <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top border-slate-800">
+                <span class="small text-slate-400">${item.signals.length} Key Signals</span>
+                <span class="font-mono text-xs text-cybercyan fw-semibold">Open Analysis &rarr;</span>
+              </div>
+            </div>
+          </div>
+        `;
+        gallery.appendChild(col);
+      });
+    }
+
+    function openSmsInspector(id) {
+      const sample = smsLabSamples.find(s => s.id === id);
+      if (!sample) return;
+
+      activeSmsId = id;
+      const isSmish = sample.verdict === "smishing";
+      const accent = isSmish ? "#f43f5e" : "#10b981";
+
+      document.getElementById("sms-insp-id").textContent = sample.code;
+      document.getElementById("sms-insp-title").textContent = sample.title;
+      document.getElementById("sms-insp-sender").textContent = sample.sender;
+      document.getElementById("sms-insp-phone").textContent = sample.phone;
+      document.getElementById("sms-insp-time").textContent = sample.time;
+      document.getElementById("sms-insp-url").textContent = sample.url;
+      document.getElementById("sms-insp-body").textContent = sample.body;
+      document.getElementById("sms-insp-mitre").textContent = sample.mitre;
+      document.getElementById("sms-insp-soc-action").textContent = sample.socAction;
+
+      const urlEl = document.getElementById("sms-insp-url");
+      urlEl.className = isSmish ? "text-cyberred fw-bold" : "text-cybergreen fw-bold";
+
+      const imgEl = document.getElementById("sms-insp-img");
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = generatePlaceholderSVG(`${sample.code} — ${sample.verdict.toUpperCase()}`, sample.image, accent);
+      };
+      imgEl.src = sample.image;
+
+      const badgeEl = document.getElementById("sms-insp-verdict-badge");
+      const boxEl = document.getElementById("sms-insp-verdict-box");
+      const textEl = document.getElementById("sms-insp-verdict-text");
+
+      textEl.textContent = sample.verdictLabel;
+      if (isSmish) {
+        badgeEl.className = "badge font-mono px-3 py-2 ms-1 bg-danger bg-opacity-25 text-cyberred border border-danger border-opacity-50";
+        badgeEl.textContent = "VERDICT: SMISHING";
+        boxEl.className = "p-3 rounded-3 mb-3 verdict-box-phish";
+      } else {
+        badgeEl.className = "badge font-mono px-3 py-2 ms-1 bg-success bg-opacity-25 text-cybergreen border border-success border-opacity-50";
+        badgeEl.textContent = "VERDICT: LEGITIMATE";
+        boxEl.className = "p-3 rounded-3 mb-3 verdict-box-legit";
+      }
+
+      const signalsList = document.getElementById("sms-insp-signals");
+      signalsList.innerHTML = sample.signals.map(sig => `
+        <li class="d-flex align-items-start gap-2">
+          <i class="bi ${isSmish ? "bi-flag-fill text-cyberred" : "bi-check-circle-fill text-cybergreen"} mt-1"></i>
+          <span>${sig}</span>
+        </li>
+      `).join("");
+
+      const inspector = document.getElementById("sms-artifact-inspector");
+      inspector.classList.remove("d-none");
+      inspector.classList.remove("inspector-pop");
+      void inspector.offsetWidth;
+      inspector.classList.add("inspector-pop");
+
+      const currentFilter = document.querySelector(".sms-filter-btn.active")?.dataset.filter || "all";
+      renderSmsGallery(currentFilter);
+
+      inspector.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeSmsInspector() {
+      activeSmsId = null;
+      document.getElementById("sms-artifact-inspector").classList.add("d-none");
+      const currentFilter = document.querySelector(".sms-filter-btn.active")?.dataset.filter || "all";
+      renderSmsGallery(currentFilter);
+    }
+
+    function stepSms(direction) {
+      if (activeSmsId === null) return;
+      const idx = smsLabSamples.findIndex(s => s.id === activeSmsId);
+      const nextIdx = (idx + direction + smsLabSamples.length) % smsLabSamples.length;
+      openSmsInspector(smsLabSamples[nextIdx].id);
+    }
+
+    function filterSms(filter, btnEl) {
+      document.querySelectorAll(".sms-filter-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderSmsGallery(filter);
+    }
+
+    function openSmsCompletionPreview() {
+      openSmsInspector(1);
     }
 
     function switchMainTab(tabButtonId) {
@@ -1006,13 +1469,10 @@
       }
     }
 
-    function openCompletionPreview() {
-      openInspector(1);
-    }
-
-    // Initialize gallery on load
+    // Initialize both lab galleries on load
     document.addEventListener("DOMContentLoaded", () => {
       renderEmailGallery("all");
+      renderSmsGallery("all");
     });
   </script>
 </body>
