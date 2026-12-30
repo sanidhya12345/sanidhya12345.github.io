@@ -268,21 +268,21 @@ const PROJECTS = [
 const COMPETITIONS = [
   {
     name: "TryHackMe — Advent of Cyber 2026 & Incident Forensics",
-    result: "2 Rooms Completed (100%)",
+    result: "3 Rooms Completed (100%)",
     badgeClass: "tag-green",
     involved:
-      "Seasonal blue-team and incident-response challenges inside live cloud environments—completing Day 1 ('Who's Home?') and the 5-clue TBFC breach investigation ('Snow Trail').",
+      "Seasonal blue-team and incident-response challenges inside live cloud environments—completing 'Who's Home?' (Day 1), 'Snow Trail' (TBFC 5-clue breach forensics), and 'Key Under the Mat'.",
     areas: [
       "Windows User Account Auditing",
       "Local Persistence Detection (MITRE T1136.001 / T1098)",
-      "Multi-Device Digital Forensics & Evidence Triage",
-      "Case File Reconstruction"
+      "Multi-Device Digital Forensics & Case Reconstruction",
+      "Exposed Key & Credential Hygiene"
     ],
     learned:
-      "How to audit Windows accounts for stealthy persistence and select the right forensic devices and artifacts to piece together a multi-clue breach timeline cleanly.",
+      "How to audit Windows accounts for stealthy persistence, triage multi-device forensic evidence into an incident case file, and identify exposed keys or insecurely stored secrets before attackers exploit them.",
     evidence: [
-      { label: "Inspect TryHackMe Proof (2 Rooms)", modalLabId: "tryhackme-labs" },
-      { label: "TryHackMe Profile [https://tryhackme.com/p/varshneysanidhya]", url: "https://tryhackme.com/p/varshneysanidhya" }
+      { label: "Inspect TryHackMe Proof (3 Rooms)", modalLabId: "tryhackme-labs" },
+      { label: "TryHackMe Profile (varshneysanidhya)", url: "https://tryhackme.com/p/varshneysanidhya" }
     ]
   },
   {
@@ -331,7 +331,7 @@ const COMPETITIONS = [
 // --------------------------------------------------------------------------
 const LEARNING_STATS = [
   { value: "20 / 20", label: "Phishing, Smishing & Spear-Phishing Cases (100%)" },
-  { value: "2", label: "TryHackMe Rooms Completed (100%)" },
+  { value: "3", label: "TryHackMe Rooms Completed (100%)" },
   { value: "5", label: "Adversarial PyTorch AI Security Labs" },
   { value: "0", label: "False Positives Across All Triage Labs" }
 ];
@@ -373,17 +373,17 @@ const PRACTICAL_LEARNING = [
   {
     id: "tryhackme-labs",
     platform: "TryHackMe — Defensive & Digital Forensics Track",
-    progress: "2 Rooms Completed (100% — Ongoing)",
+    progress: "3 Rooms Completed (100% — Ongoing)",
     description:
-      "Completed 'Who's Home?' (Windows user account auditing & local persistence checks) and 'Snow Trail' (TBFC office breach evidence triage across 5 hidden forensic clues).",
-    areas: ["Windows Account Auditing", "Evidence Device Selection", "MITRE T1136 / T1098", "Incident Case Reconstruction"],
-    profileLabel: "TryHackMe Profile [https://tryhackme.com/p/varshneysanidhya]",
+      "Completed 'Who's Home?' (Windows user account auditing & persistence checks), 'Snow Trail' (TBFC breach evidence triage across 5 hidden clues), and 'Key Under the Mat' (exposed key & access security lab).",
+    areas: ["Windows Account Auditing", "Evidence Device Selection", "Credential & Key Hygiene", "Incident Reconstruction"],
+    profileLabel: "TryHackMe Profile (varshneysanidhya)",
     profileUrl: "https://tryhackme.com/p/varshneysanidhya",
     hasInteractiveEvidence: true
   }
 ];
 
-// Wired directly to your local repository screenshot paths with graceful Dracula SVG fallbacks
+// Wired directly to your exact local repository screenshot paths with graceful Dracula SVG fallbacks
 const LAB_EVIDENCE_DETAILS = {
   "targeted-phishing": {
     eyebrow: "PRACTICAL LAB EVIDENCE // SPEAR PHISHING (MITRE T1566)",
@@ -607,9 +607,9 @@ const LAB_EVIDENCE_DETAILS = {
   },
   "tryhackme-labs": {
     eyebrow: "PRACTICAL LAB EVIDENCE // TRYHACKME BLUE TEAM & DFIR",
-    title: "TryHackMe Completed Rooms — 2 Rooms (100%)",
+    title: "TryHackMe Completed Rooms — 3 Rooms (100%)",
     summary:
-      "Verified TryHackMe hands-on defensive and forensic rooms. Place your two TryHackMe screenshots in ./assets/screenshots/tryhackme/ to display them live below.",
+      "Verified TryHackMe hands-on defensive and forensic rooms loaded from ./assets/screenshots/tryhackme/. Click any screenshot to zoom.",
     completionImage: null,
     completionTitle: null,
     items: [
@@ -632,6 +632,16 @@ const LAB_EVIDENCE_DETAILS = {
         indicator: "Focus: Multi-Device Evidence Processing & 5-Clue Breach Case File",
         signals: "Processed staged forensic evidence piece-by-piece, selected the correct investigative device/tool for each task, and extracted all five hidden clues into the breach case file.",
         remediation: "Preserve evidence chain-of-custody, correlate artifacts across endpoints into an incident timeline, and feed verified IOCs into SIEM/EDR detections."
+      },
+      {
+        code: "THM ROOM 03",
+        title: "Key Under the Mat — Exposed Credentials & Access Lab",
+        verdict: "COMPLETED 100%",
+        verdictClass: "tag-green",
+        image: "./assets/screenshots/tryhackme/key_under_the_mat_completed.png",
+        indicator: "Focus: Exposed Keys, Insecure Secret Storage & Access Hardening",
+        signals: "Investigated insecurely stored keys and exposed credential artifacts to trace unauthorized entry paths and verify how overlooked secrets undermine access boundaries.",
+        remediation: "Rotate exposed keys immediately, remove hardcoded or plaintext secrets from accessible paths, enforce least privilege, and adopt dedicated secret management."
       }
     ]
   }
