@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sanidhya Varshney — Dracula-themed Cybersecurity & Digital Forensics Project Hub showcasing deterministic forensics tools, threat triage labs, and applied security engineering." />
+  <meta name="description" content="Sanidhya Varshney — Cybersecurity & Digital Forensics Project Hub showcasing deterministic forensics tools, threat triage labs, and applied security engineering." />
   <title>Sanidhya Varshney | Cybersecurity &amp; Digital Forensics Project Hub</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Exo+2:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <canvas id="space" aria-hidden="true"></canvas>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <!-- Navigation -->
+  <div id="progress" aria-hidden="true"></div>
   <header class="site-header" id="top">
     <nav class="nav-container" aria-label="Primary navigation">
       <a href="#top" class="brand">
@@ -43,6 +45,7 @@
     <section class="hero section" id="hero">
       <div class="container hero-grid">
         <div class="hero-content reveal">
+          <div class="avatar" aria-hidden="true">SV</div>
           <div class="status-badge">
             <span class="status-dot" aria-hidden="true"></span>
             <span class="mono">ACTIVE BUILD: REQ2CODE SOFTWARE FORENSICS</span>
@@ -76,8 +79,13 @@
           </div>
         </div>
 
-        <!-- Dracula Terminal Telemetry Panel -->
-        <aside class="terminal-card reveal" aria-label="Security focus summary">
+        <!-- Dark Terminal Telemetry Panel -->
+        <nav class="orbit" id="orbit" aria-label="Orbit navigation"><i style="--i:22%"></i><i style="--i:10%"></i><i style="--i:0%"></i><span class="core">SV</span><a href="#about">About</a><a href="#projects">Projects</a><a href="#learning">Labs</a><a href="#competitions">Competitions</a><a href="#certifications">Certs</a><a href="#community">Community</a><a href="#contact">Contact</a></nav>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <div class="container console-wrap"><aside class="terminal-card reveal" aria-label="Security focus summary">
           <div class="terminal-bar">
             <div class="terminal-dots" aria-hidden="true">
               <span class="dot dot-red"></span>
@@ -106,12 +114,46 @@
               <a href="#learning">labs/</a>
               <a href="#community">community/</a>
             </div>
+          <form id="term-form"><label for="term-in" class="prompt">$</label><input id="term-in" autocomplete="off" spellcheck="false" placeholder="type help and press Enter" /></form>
+            <div id="term-log" role="status"></div>
           </div>
-        </aside>
-      </div>
+        </aside></div>
+
+    <section class="section" aria-labelledby="game-h">
+      <div class="container"><div class="game">
+        <h2 id="game-h">Defend the station</h2>
+        <p>Incoming transmissions from the training labs. Quarantine the threats and let the safe ones through.</p>
+        <p id="game-hud" role="status"></p>
+        <div class="signal" id="signal"></div>
+        <div class="game-actions"><button type="button" class="btn btn-primary" data-bad="1">Quarantine</button><button type="button" class="btn btn-secondary" data-bad="0">Allow</button></div>
+        <p id="game-msg" role="status"></p>
+      </div></div>
     </section>
 
-    <!-- 2. ABOUT -->
+    <nav class="container profile-stats" aria-label="Highlights">
+      <a href="#projects"><b>6</b>Featured projects</a>
+      <a href="#learning"><b>20/20</b>Phishing triage scenarios</a>
+      <a href="#learning"><b>3</b>TryHackMe rooms</a>
+    </nav>
+
+    <section class="section" aria-label="Phishing challenge">
+      <div class="container"><div class="uv">
+          <h2>Can you find the four clues? Sweep the UV lamp over this email.</h2>
+          <div class="uv-stage" id="uv-stage">
+            <div class="uv-mail" id="uv-mail">
+              <p>From: Microsoft Account Team<br>&lt;noreply[@]<span class="flag" data-note="Lookalike domain: a zero replaces the letter o.">micros0ft-verify[.]com</span>&gt;</p>
+              <p><span class="flag" data-note="Generic greeting: your real name is missing.">Dear user,</span></p>
+              <p>We noticed unusual sign-in activity. <span class="flag" data-note="Pressure tactic: a deadline rushes you.">Verify within 24 hours or lose access.</span></p>
+              <p><span class="flag" data-note="Unencrypted HTTP link to an outside domain.">hxxp://micros0ft-verify[.]com</span></p>
+            </div>
+          </div>
+          <div class="uv-bar"><div id="uv-fill"></div></div>
+          <div class="uv-foot"><strong id="uv-score" role="status">0 of 4 clues found</strong><button type="button" class="btn btn-secondary" id="uv-all">Reveal all clues</button></div>
+          <ul id="uv-notes"></ul>
+          <small>Training recreation based on the email phishing lab.</small>
+        </div></div>
+    </section>
+
     <section class="section" id="about">
       <div class="container">
         <div class="section-header reveal">
@@ -283,7 +325,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner mono">
-      <span>sanidhya@sec-hub:~$ &copy; 2026 Sanidhya Varshney // Dracula Theme</span>
+      <span>sanidhya@sec-hub:~$ &copy; 2026 Sanidhya Varshney // Dark Theme</span>
       <span>Static HTML/CSS/JS &bull; Zero-Server GitHub Pages Build</span>
     </div>
   </footer>

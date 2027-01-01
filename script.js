@@ -1,17 +1,17 @@
 /* ==========================================================================
-   CYBERSECURITY PROJECT HUB — DRACULA EDITION (Pure Vanilla JS)
+   CYBERSECURITY PROJECT HUB — DARK EDITION (Pure Vanilla JS)
    Zero frameworks, zero external image dependencies, GitHub Pages ready.
    ========================================================================== */
 
-// Safe inline Dracula SVG placeholder if a local screenshot file isn't uploaded yet
-function makeDraculaFallbackSVG(title, pathHint, accent = "#bd93f9") {
+// Safe inline Dark SVG placeholder if a local screenshot file isn't uploaded yet
+function makeFallbackSVG(title, pathHint, accent = "#5ef2ff") {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
-      <rect width="640" height="380" fill="#191a21"/>
-      <rect x="16" y="16" width="608" height="348" rx="6" fill="#21222c" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <rect width="640" height="380" fill="#05060f"/>
+      <rect x="16" y="16" width="608" height="348" rx="6" fill="#0d1024" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 6"/>
       <text x="320" y="170" fill="${accent}" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">${title}</text>
-      <text x="320" y="202" fill="#8592bd" font-family="monospace" font-size="12" text-anchor="middle">Expected file: ${pathHint}</text>
-      <text x="320" y="232" fill="#f8f8f2" font-family="monospace" font-size="11" text-anchor="middle">Add image to repo to replace placeholder</text>
+      <text x="320" y="202" fill="#8f9bb5" font-family="monospace" font-size="12" text-anchor="middle">Expected file: ${pathHint}</text>
+      <text x="320" y="232" fill="#f2f5fb" font-family="monospace" font-size="11" text-anchor="middle">Add image to repo to replace placeholder</text>
     </svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
@@ -383,7 +383,7 @@ const PRACTICAL_LEARNING = [
   }
 ];
 
-// Wired directly to your exact local repository screenshot paths with graceful Dracula SVG fallbacks
+// Wired directly to your exact local repository screenshot paths with graceful Dark SVG fallbacks
 const LAB_EVIDENCE_DETAILS = {
   "targeted-phishing": {
     eyebrow: "PRACTICAL LAB EVIDENCE // SPEAR PHISHING (MITRE T1566)",
@@ -629,7 +629,7 @@ const LAB_EVIDENCE_DETAILS = {
         verdict: "COMPLETED 100%",
         verdictClass: "tag-green",
         image: "./assets/screenshots/tryhackme/snow_trail_completed.png",
-        indicator: "Focus: Multi-Device Evidence Processing & 5-Clue Breach Case File",
+        indicator: "Focus: Multi-Device Evidence Processing & 5-Clue Breach Dark",
         signals: "Processed staged forensic evidence piece-by-piece, selected the correct investigative device/tool for each task, and extracted all five hidden clues into the breach case file.",
         remediation: "Preserve evidence chain-of-custody, correlate artifacts across endpoints into an incident timeline, and feed verified IOCs into SIEM/EDR detections."
       },
@@ -651,6 +651,15 @@ const LAB_EVIDENCE_DETAILS = {
 // 4. CERTIFICATIONS (SECONDARY & CLEAN)
 // --------------------------------------------------------------------------
 const CERTIFICATIONS = [
+  {
+    name: "TryHackMe — Advent of Cyber 2026 (Certificate of Participation)",
+    why: "Participated in TryHackMe's Advent of Cyber 2026, solving real-world cybersecurity challenges and demonstrating practical skills in offensive security and problem-solving.",
+    areas: ["Issued: 1 January 2027", "TryHackMe", "Offensive Security", "Practical Problem-Solving"],
+    linkLabel: "View Certificate",
+    certificateImage: "./assets/screenshots/tryhackme/THM_AOC_Cert.png",
+    certificateCaption: "TryHackMe — Advent of Cyber 2026 Certificate of Participation (Issued 1 January 2027)",
+    url: null
+  },
   {
     name: "UGC NET — Junior Research Fellowship (JRF) in Computer Science",
     why: "Completed to validate research-level command of computer science, formal logic, networking, and systems security.",
@@ -717,7 +726,7 @@ function renderProjects(filter = "all") {
     <article class="card project-card reveal visible" role="button" tabindex="0" data-project-id="${project.id}">
       <div class="project-top">
         <span class="tag ${project.badgeClass}">${project.categoryLabel}</span>
-        <span class="mono" style="font-size:0.74rem;color:var(--drac-comment);">${project.tools.length} tools</span>
+        <span class="mono" style="font-size:0.74rem;color:var(--c-comment);">${project.tools.length} tools</span>
       </div>
       <h3>${project.title}</h3>
       <p class="project-summary">${project.shortSummary}</p>
@@ -727,7 +736,7 @@ function renderProjects(filter = "all") {
         ${project.tools.length > 5 ? `<span class="chip">+${project.tools.length - 5} more</span>` : ""}
       </div>
       <div class="project-footer">
-        <span style="color:var(--drac-comment);">Full Case Study &amp; Evidence</span>
+        <span style="color:var(--c-comment);">Full Case Study &amp; Evidence</span>
         <span class="project-cta">Inspect &rarr;</span>
       </div>
     </article>
@@ -792,7 +801,7 @@ function renderPracticalLearning() {
       <article class="card learning-card reveal">
         <div class="project-top" style="margin-bottom:0;">
           <span class="tag tag-cyan">HANDS-ON LABS</span>
-          <span class="mono" style="font-size:0.75rem;color:var(--drac-green);font-weight:700;">${item.progress}</span>
+          <span class="mono" style="font-size:0.75rem;color:var(--c-green);font-weight:700;">${item.progress}</span>
         </div>
         <h3>${item.platform}</h3>
         <p class="learning-desc">${item.description}</p>
@@ -826,9 +835,11 @@ function renderCertifications() {
         ${cert.areas.map(a => `<span class="chip">${a}</span>`).join("")}
       </div>
       <div class="cert-footer">
-        ${cert.url
-          ? `<a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="btn-mini btn-mini-accent">${cert.linkLabel} &nearr;</a>`
-          : `<span class="btn-mini btn-mini-placeholder">${cert.linkLabel}</span>`
+        ${cert.certificateImage
+          ? `<button type="button" class="btn-mini btn-mini-accent" data-zoom-src="${cert.certificateImage}" data-zoom-caption="${cert.certificateCaption || cert.name}">${cert.linkLabel} &rarr;</button>`
+          : cert.url
+            ? `<a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="btn-mini btn-mini-accent">${cert.linkLabel} &nearr;</a>`
+            : `<span class="btn-mini btn-mini-placeholder">${cert.linkLabel}</span>`
         }
       </div>
     </article>
@@ -916,7 +927,7 @@ function openProjectModal(projectId) {
     </div>
 
     <div class="evidence-box">
-      <div class="detail-label" style="color:var(--drac-cyan);">9. Evidence &amp; Artifacts</div>
+      <div class="detail-label" style="color:var(--c-cyan);">9. Evidence &amp; Artifacts</div>
       <div class="evidence-actions">
         ${renderEvidenceButton(p.evidence.github, "GitHub")}
         ${renderEvidenceButton(p.evidence.writeup, "Write-up")}
@@ -942,7 +953,7 @@ function openLabEvidenceModal(labId) {
 
   let completionBannerHtml = "";
   if (lab.completionImage) {
-    const fallbackCompletion = makeDraculaFallbackSVG("100% LAB COMPLETE", lab.completionImage, "#50fa7b");
+    const fallbackCompletion = makeFallbackSVG("100% LAB COMPLETE", lab.completionImage, "#5ef2ff");
     completionBannerHtml = `
       <div class="lab-completion-banner">
         <button type="button" class="lab-thumb-btn" data-zoom-src="${lab.completionImage}" data-zoom-caption="${lab.completionTitle}">
@@ -952,7 +963,7 @@ function openLabEvidenceModal(labId) {
         <div>
           <span class="tag tag-green" style="margin-bottom:0.45rem;">VERIFIED COMPLETION PROOF</span>
           <h3 style="font-size:1rem;margin-bottom:0.35rem;">${lab.completionTitle}</h3>
-          <p style="font-size:0.86rem;color:var(--drac-comment);">
+          <p style="font-size:0.86rem;color:var(--c-comment);">
             Screenshots load directly from your repository folder. Click any thumbnail below to inspect it full-size alongside its defanged IOCs and SOC response.
           </p>
         </div>
@@ -961,11 +972,11 @@ function openLabEvidenceModal(labId) {
   }
 
   modalBody.innerHTML = `
-    <p style="color:var(--drac-secondary);font-size:0.92rem;">${lab.summary}</p>
+    <p style="color:var(--c-secondary);font-size:0.92rem;">${lab.summary}</p>
     ${completionBannerHtml}
     ${lab.items.map(item => {
-      const accent = item.verdictClass === "tag-red" ? "#ff5555" : "#50fa7b";
-      const fallback = makeDraculaFallbackSVG(`${item.code} — ${item.verdict}`, item.image, accent);
+      const accent = item.verdictClass === "tag-red" ? "#ff5d5d" : "#5ef2ff";
+      const fallback = makeFallbackSVG(`${item.code} — ${item.verdict}`, item.image, accent);
       return `
         <div class="lab-artifact-card">
           <button type="button" class="lab-thumb-btn" data-zoom-src="${item.image}" data-zoom-caption="${item.code} — ${item.title} (${item.verdict})">
@@ -974,12 +985,12 @@ function openLabEvidenceModal(labId) {
           </button>
           <div class="lab-artifact-info">
             <div class="lab-artifact-head">
-              <strong class="mono" style="font-size:0.86rem;color:var(--drac-fg);">${item.code} &mdash; ${item.title}</strong>
+              <strong class="mono" style="font-size:0.86rem;color:var(--c-fg);">${item.code} &mdash; ${item.title}</strong>
               <span class="tag ${item.verdictClass}">${item.verdict}</span>
             </div>
             <div class="lab-artifact-meta">${item.indicator}</div>
-            <p style="font-size:0.86rem;color:var(--drac-secondary);"><strong>Key Signals:</strong> ${item.signals}</p>
-            <p style="font-size:0.84rem;color:var(--drac-comment);"><strong>SOC Action:</strong> ${item.remediation}</p>
+            <p style="font-size:0.86rem;color:var(--c-secondary);"><strong>Key Signals:</strong> ${item.signals}</p>
+            <p style="font-size:0.84rem;color:var(--c-comment);"><strong>SOC Action:</strong> ${item.remediation}</p>
           </div>
         </div>
       `;
@@ -1001,6 +1012,10 @@ function closeModal() {
 }
 
 function openLightbox(src, caption) {
+  lightboxImg.onerror = () => {
+    lightboxImg.onerror = null;
+    lightboxImg.src = makeFallbackSVG("CERTIFICATE / ARTIFACT", src, "#5ef2ff");
+  };
   lightboxImg.src = src;
   lightboxCaption.textContent = caption;
   lightbox.hidden = false;
@@ -1099,3 +1114,129 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 });
+/* ===== UV lamp and console ===== */
+(() => {
+  const $ = id => document.getElementById(id);
+  const stage = $("uv-stage"), mail = $("uv-mail");
+  const glow = mail.cloneNode(true);
+  glow.removeAttribute("id"); glow.classList.add("uv-glow"); glow.setAttribute("aria-hidden", "true");
+  stage.append(glow);
+  const flags = [...mail.querySelectorAll(".flag")], found = new Set();
+  const find = flag => {
+    if (found.has(flag)) return;
+    found.add(flag);
+    const li = document.createElement("li"); li.textContent = flag.dataset.note; $("uv-notes").append(li);
+    $("uv-fill").style.width = `${found.size / flags.length * 100}%`;
+    $("uv-score").textContent = found.size === flags.length ? "Verdict: phishing. All 4 found." : `${found.size} of 4 clues found`;
+  };
+  const sweep = e => {
+    const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    stage.style.setProperty("--x", x + "px"); stage.style.setProperty("--y", y + "px");
+    flags.forEach(f => [...f.getClientRects()].forEach(r => {
+      const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+      const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+      if (Math.hypot(dx, dy) < 35) find(f);
+    }));
+  };
+  stage.addEventListener("pointermove", sweep);
+  stage.addEventListener("pointerdown", sweep);
+  $("uv-all").addEventListener("click", () => { stage.classList.add("all"); flags.forEach(find); });
+
+  const go = { about: "about", projects: "projects", competitions: "competitions", labs: "learning", certs: "certifications", community: "community", contact: "contact" };
+  $("term-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const cmd = $("term-in").value.trim().toLowerCase();
+    let out = `command not found: ${cmd}. Type help.`;
+    if (cmd === "help") out = "Commands: " + Object.keys(go).join(", ") + ", clear";
+    else if (Object.hasOwn(go, cmd)) { out = `opening ${cmd}`; $(go[cmd]).scrollIntoView({ behavior: "smooth" }); }
+    else if (cmd === "clear") out = "";
+    $("term-log").textContent = out;
+    $("term-in").value = "";
+  });
+})();
+
+/* ===== Scroll progress and active section ===== */
+(() => {
+  const bar = document.getElementById("progress");
+  addEventListener("scroll", () => {
+    bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  }, { passive: true });
+  const links = [...document.querySelectorAll(".nav-link")];
+  const spy = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) links.forEach(l => l.classList.toggle("active", l.hash === "#" + en.target.id));
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  links.forEach(l => { const s = document.querySelector(l.hash); if (s) spy.observe(s); });
+})();
+
+/* ===== Space layer: starfield, orbit, tilt, defence game ===== */
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = document.getElementById("space"), c = cv.getContext("2d");
+  let w, h, mx = -999, my = -999, warp = 0;
+  const stars = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random() * .9 + .1 }));
+  const size = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; };
+  const orbit = document.getElementById("orbit"), planets = [...orbit.querySelectorAll("a")];
+  let turn = 0, paused = false;
+  ["pointerenter", "focusin"].forEach(t => orbit.addEventListener(t, () => paused = true));
+  ["pointerleave", "focusout"].forEach(t => orbit.addEventListener(t, () => paused = false));
+  const place = () => planets.forEach((p, i) => {
+    const r = [28, 40, 49][i % 3], a = turn * (1.4 - (i % 3) * .35) + i * 2 * Math.PI / planets.length;
+    p.style.left = 50 + r * Math.cos(a) * .92 + "%"; p.style.top = 50 + r * Math.sin(a) + "%";
+  });
+  const draw = () => {
+    c.clearRect(0, 0, w, h);
+    stars.forEach(s => {
+      if (!calm) s.y = (s.y + s.z * (.0002 + warp * .02)) % 1;
+      const x = s.x * w, y = s.y * h, d = Math.hypot(x - mx, y - my);
+      c.fillStyle = `rgba(220,235,255,${s.z})`; c.fillRect(x, y, s.z * 2, s.z * 2 + warp * s.z * 60);
+      if (d < 140) { c.strokeStyle = `rgba(94,242,255,${1 - d / 140})`; c.beginPath(); c.moveTo(x, y); c.lineTo(mx, my); c.stroke(); }
+    });
+    warp *= .94;
+    if (!calm && !paused) turn += .002;
+    place();
+    if (!calm) requestAnimationFrame(draw);
+  };
+  size(); addEventListener("resize", () => { size(); if (calm) draw(); }); draw();
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  document.addEventListener("click", e => { if (!calm && e.target.closest('a[href^="#"]')) warp = 1; });
+
+  if (!calm) {
+    let last;
+    document.addEventListener("pointermove", e => {
+      const card = e.target.closest(".project-card, .learning-card");
+      if (last && last !== card) { last.style.removeProperty("--rx"); last.style.removeProperty("--ry"); }
+      last = card;
+      if (!card || e.pointerType !== "mouse") return;
+      const b = card.getBoundingClientRect();
+      card.style.setProperty("--ry", ((e.clientX - b.left) / b.width - .5) * 7 + "deg");
+      card.style.setProperty("--rx", (.5 - (e.clientY - b.top) / b.height) * 7 + "deg");
+    });
+  }
+
+  const signals = [
+    ["Microsoft Account Team", "noreply[@]micros0ft-verify[.]com", 1, "A zero replaces the letter o."],
+    ["HR Department", "hr[@]yourcompany[.]com with an internal HTTPS portal", 0, "Internal domain and HTTPS portal."],
+    ["UPS Delivery Service", "Attachment: UPS_Delivery_Notice.pdf.exe", 1, "An executable posing as a PDF."],
+    ["Chase Fraud Alerts", "alerts[@]alertcenter.chase[.]com", 0, "A subdomain of the official chase[.]com."],
+    ["IT Help Desk", "helpdesk[@]yourcompany[.]com[.]co", 1, "The real domain is .com, not .com.co."],
+    ["Wells Fargo", "Blocked charge. Reply YES or NO. No links.", 0, "Saved sender, no link, no data requested."],
+    ["IRS Tax Refund", "irs-treasury-refund[.]com/claim", 1, "The real domain is irs.gov."]
+  ];
+  const $ = id => document.getElementById(id), buttons = [...document.querySelectorAll("[data-bad]")];
+  let n = 0, score = 0, shields = 3;
+  const show = () => {
+    const over = n >= signals.length || !shields;
+    $("game-hud").textContent = `Score ${score}/${signals.length} | Shields ${"◆".repeat(shields)}${"◇".repeat(3 - shields)}`;
+    $("signal").textContent = over ? (shields ? "Station secured." : "Shields down. Try again.") : `FROM: ${signals[n][0]}\n${signals[n][1]}`;
+    buttons[0].textContent = over ? "Play again" : "Quarantine";
+    buttons[1].hidden = over;
+  };
+  buttons.forEach(b => b.addEventListener("click", () => {
+    if (n >= signals.length || !shields) { n = score = 0; shields = 3; $("game-msg").textContent = ""; return show(); }
+    const right = Number(b.dataset.bad) === signals[n][2];
+    if (right) score++; else shields--;
+    $("game-msg").textContent = `${right ? "Correct." : "Breach."} ${signals[n][3]}`;
+    n++; show();
+  }));
+  show();
+})();
